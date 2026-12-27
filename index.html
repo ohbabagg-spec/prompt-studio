@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Studio — Interactive Prompt Builder & Template Library</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <div>
+        <h1>Prompt Studio</h1>
+        <p class="subtitle">Zero-dependency prompt builder &amp; template library</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="newBtn" class="btn btn-secondary" title="Start blank prompt">+ New</button>
+      <button id="saveBtn" class="btn btn-secondary" title="Save to local library">Save Template</button>
+      <button id="themeToggle" class="btn btn-icon" title="Toggle theme" aria-label="Toggle theme">☀️</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search templates… (Ctrl+K)" autocomplete="off" />
+      </div>
+      <div id="categoryFilters" class="chips"></div>
+      <div id="templateList" class="template-list" role="list"></div>
+    </aside>
+
+    <section class="editor-panel">
+      <div class="panel-header">
+        <input id="titleInput" class="title-input" type="text" placeholder="Prompt title…" />
+        <select id="categorySelect" class="select">
+          <option value="AI Agents">AI Agents</option>
+          <option value="Coding">Coding</option>
+          <option value="Architecture">Architecture</option>
+          <option value="Data">Data</option>
+          <option value="Writing">Writing</option>
+          <option value="Product">Product</option>
+          <option value="Research">Research</option>
+          <option value="Career">Career</option>
+          <option value="Custom">Custom</option>
+        </select>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Role / Persona</span>
+          <textarea id="roleInput" rows="2" placeholder="e.g., Senior security engineer with 10 years of experience…"></textarea>
+        </label>
+        <label class="field">
+          <span>Tone</span>
+          <select id="toneSelect" class="select">
+            <option value="">Default</option>
+            <option value="Concise and direct">Concise and direct</option>
+            <option value="Technical and rigorous">Technical and rigorous</option>
+            <option value="Friendly and beginner-accessible">Friendly and beginner-accessible</option>
+            <option value="Executive and strategic">Executive and strategic</option>
+            <option value="Critical and skeptical">Critical and skeptical</option>
+          </select>
+        </label>
+        <label class="field full">
+          <span>Context (use <code>{{variable}}</code> for reusable placeholders)</span>
+          <textarea id="contextInput" rows="3" placeholder="Background details, inputs, environment, audience…"></textarea>
+        </label>
+        <label class="field full">
+          <span>Task / Instructions</span>
+          <textarea id="taskInput" rows="4" placeholder="Clearly describe what the AI should do step by step…"></textarea>
+        </label>
+        <label class="field">
+          <span>Constraints &amp; Guardrails</span>
+          <textarea id="constraintsInput" rows="3" placeholder="Rules, limits, edge cases, what to avoid…"></textarea>
+        </label>
+        <label class="field">
+          <span>Output Format</span>
+          <textarea id="formatInput" rows="3" placeholder="Markdown table, JSON schema, bullet list, code diff…"></textarea>
+        </label>
+        <label class="field full">
+          <span>Few-Shot Example (optional)</span>
+          <textarea id="exampleInput" rows="2" placeholder="Input → Ideal output example to anchor style…"></textarea>
+        </label>
+      </div>
+
+      <section id="variablesSection" class="variables-box hidden">
+        <h3>Detected Variables</h3>
+        <div id="variablesGrid" class="variables-grid"></div>
+      </section>
+    </section>
+
+    <section class="preview-panel">
+      <div class="preview-header">
+        <h2>Live Preview</h2>
+        <div class="stats" id="statsBar">0 words · ~0 tokens</div>
+      </div>
+
+      <div class="quality-card">
+        <div class="quality-top">
+          <span>Prompt Quality Score</span>
+          <strong id="qualityScore">0 / 100</strong>
+        </div>
+        <div class="progress-track">
+          <div id="qualityBar" class="progress-fill"></div>
+        </div>
+        <ul id="qualityChecks" class="quality-checks"></ul>
+      </div>
+
+      <pre id="previewOutput" class="preview-output"></pre>
+
+      <div class="preview-actions">
+        <button id="copyMdBtn" class="btn btn-primary">Copy Markdown</button>
+        <button id="copyTextBtn" class="btn btn-secondary">Copy Plain Text</button>
+        <button id="downloadBtn" class="btn btn-secondary">Download .md</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden">Copied!</div>
+
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
